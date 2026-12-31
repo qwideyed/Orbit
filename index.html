@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit — Free &amp; Better Alternatives Index</title>
+  <!-- Page icon: place orbit.png next to index.html (change .png to .svg/.ico if needed) -->
+  <link rel="icon" type="image/png" href="orbit.png">
+  <link rel="apple-touch-icon" href="orbit.png">
+  <style>
+    :root {
+      --bg: #0c0f16;
+      --surface: #131824;
+      --surface-2: #192030;
+      --border: #252f45;
+      --text: #eef2f9;
+      --muted: #98a4bc;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.13);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.12);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #d5dceb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --green: #047857;
+      --green-soft: rgba(16, 185, 129, 0.12);
+      --amber: #b45309;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #b91c1c;
+      --red-soft: rgba(239, 68, 68, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14.5px; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; padding: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { width: min(100% - 24px, 980px); margin: 0 auto; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .head-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); border: 1px solid rgba(56,189,248,0.35); overflow: hidden; flex-shrink: 0; }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; display: none; }
+    .brand-mark.has-icon { background: transparent; border-color: transparent; }
+    .brand-mark.has-icon img { display: block; }
+    .brand-mark.has-icon svg { display: none; }
+    .tagline { color: var(--muted); font-size: 0.82rem; margin-right: auto; }
+    .search-input { flex: 1 1 200px; max-width: 280px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 0.86rem; }
+    .search-input:focus { border-color: var(--accent); outline: none; }
+    .icon-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; color: var(--muted); }
+    .icon-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    /* Primary Tabs */
+    .tabs { display: flex; gap: 4px; border-top: 1px solid var(--border); padding: 6px 0; overflow-x: auto; }
+    .tab { padding: 6px 12px; border-radius: 7px; font-size: 0.84rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .tab:hover { color: var(--text); background: var(--surface); }
+    .tab.active { color: var(--accent); background: var(--accent-soft); }
+    .tab-count { font-family: var(--mono); font-size: 0.72rem; opacity: 0.8; margin-left: 4px; }
+
+    /* Intro strip */
+    main { padding: 18px 0 42px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .intro { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .intro p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .intro strong { color: var(--text); }
+    .intro a { color: var(--accent); font-weight: 600; font-size: 0.83rem; white-space: nowrap; }
+
+    /* Filters */
+    .filters { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+    .pill:hover { color: var(--text); border-color: var(--accent); }
+    .pill.active { background: var(--accent); color: #051018; border-color: var(--accent); font-weight: 700; }
+    [data-theme="light"] .pill.active { color: #fff; }
+    .type-select { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 0.8rem; color: var(--muted); }
+
+    /* Ranked Directory Sections */
+    .group { margin-bottom: 24px; }
+    .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 10px; }
+    .group-head h2 { margin: 0; font-size: 1.04rem; font-weight: 700; }
+    .group-head span { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
+
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .entry { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; transition: border-color 140ms ease; }
+    .entry:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .entry-top { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 11px; align-items: start; }
+    .rank { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; text-align: center; padding: 5px 0; border-radius: 7px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .rank.top { color: var(--accent); background: var(--accent-soft); border-color: rgba(56,189,248,0.35); }
+    .title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .site-link { font-weight: 700; font-size: 0.99rem; color: var(--text); }
+    .site-link:hover { color: var(--accent); text-decoration: underline; }
+    .site-link .arrow { color: var(--muted); font-size: 0.8rem; margin-left: 2px; }
+    .tag { font-family: var(--mono); font-size: 0.69rem; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .tag.free { color: var(--green); background: var(--green-soft); border-color: transparent; }
+    .tag.warn { color: var(--amber); background: var(--amber-soft); border-color: transparent; }
+    .tag.dead { color: var(--red); background: var(--red-soft); border-color: transparent; }
+    .summary { margin: 3px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .replaces { font-size: 0.77rem; color: var(--muted); margin-top: 3px; }
+    .replaces strong { color: var(--text); font-weight: 600; }
+    .star-btn { padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+    .star-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .star-btn.saved { color: var(--amber); background: var(--amber-soft); border-color: rgba(251,191,36,0.4); }
+
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 9px; margin-left: 47px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.81rem; }
+    .pc-col { display: flex; flex-direction: column; gap: 2px; }
+    .pro { color: var(--green); }
+    .con { color: var(--red); }
+    .pc-col span { color: var(--text); }
+    .entry-foot { margin-left: 47px; margin-top: 7px; font-size: 0.75rem; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Bill Calculator */
+    .calc-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .calc-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+    .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-family: var(--mono); }
+    .stat-val { font-size: 1.45rem; font-weight: 700; font-family: var(--mono); }
+    .stat-val.save { color: var(--green); }
+    .calc-row { display: grid; grid-template-columns: 24px minmax(0,1fr) 82px 92px; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row small { display: block; color: var(--muted); font-size: 0.76rem; }
+    .calc-price { width: 72px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-family: var(--mono); font-size: 0.82rem; text-align: right; }
+    .swap-toggle { padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border); font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--surface-2); }
+    .swap-toggle.on { color: var(--green); background: var(--green-soft); border-color: rgba(52,211,153,0.4); }
+    .calc-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid var(--border); background: var(--surface-2); font-size: 0.82rem; }
+    .btn { padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); }
+    .btn.primary { background: var(--accent); color: #051018; border-color: var(--accent); }
+    [data-theme="light"] .btn.primary { color: #fff; }
+
+    /* Submit JSON */
+    .form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--muted); font-weight: 600; }
+    .field input, .field select, .field textarea { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 0.85rem; }
+    pre { margin: 12px 0; padding: 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-family: var(--mono); font-size: 0.78rem; overflow-x: auto; }
+
+    .empty { padding: 28px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); background: var(--surface); }
+    footer { border-top: 1px solid var(--border); padding: 16px 0 28px; color: var(--muted); font-size: 0.78rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer button { color: var(--muted); text-decoration: underline; font-size: 0.78rem; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 180ms ease; z-index: 50; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 640px) {
+      .tagline { display: none; }
+      .search-input { max-width: none; }
+      .pros-cons { grid-template-columns: 1fr; margin-left: 0; }
+      .entry-foot { margin-left: 0; }
+      .calc-summary, .form-grid { grid-template-columns: 1fr; }
+      .calc-row { grid-template-columns: 22px minmax(0,1fr) 74px; }
+      .swap-toggle { grid-column: 2 / 4; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="head-row">
+        <a href="#directory" class="brand" id="brandLink">
+          <span class="brand-mark" id="brandMark" aria-hidden="true">
+            <img src="orbit.png" alt="Orbit" id="brandImg">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="5" fill="currentColor" style="color:var(--accent)"/>
+              <ellipse cx="16" cy="16" rx="12" ry="6" transform="rotate(-24 16 16)" stroke="currentColor" stroke-width="2" style="color:var(--accent)"/>
+            </svg>
+          </span>
+          <span>Orbit</span>
+        </a>
+        <span class="tagline">Simple index of legal free &amp; cheaper alternatives</span>
+        <input type="search" id="search" class="search-input" placeholder="Search apps, movies, Netflix..." aria-label="Search alternatives">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme">Light</button>
+      </div>
+      <nav class="tabs" aria-label="Sections">
+        <button type="button" class="tab active" data-view="directory">Directory</button>
+        <button type="button" class="tab" data-view="calc">Bill Calc</button>
+        <button type="button" class="tab" data-view="graveyard">Graveyard <span class="tab-count" id="graveCount"></span></button>
+        <button type="button" class="tab" data-view="submit">Submit</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- DIRECTORY VIEW -->
+    <section class="view active" id="view-directory">
+      <div class="intro">
+        <p><strong>Ranked list of legitimate alternatives</strong> — free ad-supported, library-funded, open-source, and free-tier options. Saved locally in your browser.</p>
+        <a href="https://www.justwatch.com" target="_blank" rel="noopener noreferrer">Find a specific movie → JustWatch ↗</a>
+      </div>
+
+      <div class="filters">
+        <div class="pills" id="catPills"></div>
+        <select id="typeFilter" class="type-select" aria-label="Filter by pricing type">
+          <option value="all">All types</option>
+          <option value="100% Free">100% Free</option>
+          <option value="Free · Ads">Free · Ads</option>
+          <option value="Library Card">Library Card</option>
+          <option value="Open Source">Open Source</option>
+          <option value="Free Tier">Free Tier</option>
+        </select>
+      </div>
+
+      <div id="directoryRoot"></div>
+    </section>
+
+    <!-- BILL CALC VIEW -->
+    <section class="view" id="view-calc">
+      <div class="intro">
+        <p><strong>Quick subscription calculator.</strong> Check what you pay for, adjust monthly prices, and toggle items to <strong>Free / Alt</strong>.</p>
+      </div>
+      <div class="calc-box">
+        <div class="calc-summary">
+          <div><div class="stat-label">Current / yr</div><div class="stat-val" id="sumNow">$0</div></div>
+          <div><div class="stat-label">After swaps / yr</div><div class="stat-val" id="sumAfter">$0</div></div>
+          <div><div class="stat-label">Yearly savings</div><div class="stat-val save" id="sumSave">$0</div></div>
+        </div>
+        <div id="calcRows"></div>
+        <div class="calc-actions">
+          <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+            <input type="checkbox" id="rotateToggle">
+            <span>Streaming rotation trick (keep 1 paid streaming service per month)</span>
+          </label>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn" id="swapAllBtn">Swap all</button>
+            <button type="button" class="btn primary" id="copyCalcBtn">Copy summary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAVEYARD VIEW -->
+    <section class="view" id="view-graveyard">
+      <div class="intro">
+        <p><strong>The Graveyard.</strong> Free services that shut down, merged away, or lost their standalone app — plus what to use instead.</p>
+      </div>
+      <div class="list" id="graveyardRoot"></div>
+    </section>
+
+    <!-- SUBMIT VIEW -->
+    <section class="view" id="view-submit">
+      <div class="intro">
+        <p><strong>Suggest an entry for GitHub.</strong> Fill this out to generate a clean JSON block for an Issue or Pull Request. Legal services only.</p>
+      </div>
+      <div class="form-card">
+        <form id="submitForm">
+          <div class="form-grid">
+            <div class="field"><label for="sName">Name</label><input id="sName" required placeholder="e.g. Inkscape"></div>
+            <div class="field"><label for="sCat">Category</label>
+              <select id="sCat">
+                <option>Movies &amp; TV</option><option>Music &amp; Books</option><option>Creative</option>
+                <option>Productivity</option><option>Privacy</option><option>Learning</option><option>Gaming</option>
+              </select>
+            </div>
+            <div class="field"><label for="sUrl">Official URL</label><input id="sUrl" type="url" required placeholder="https://inkscape.org"></div>
+            <div class="field"><label for="sType">Type</label>
+              <select id="sType">
+                <option>100% Free</option><option>Open Source</option><option>Free · Ads</option>
+                <option>Library Card</option><option>Free Tier</option>
+              </select>
+            </div>
+            <div class="field"><label for="sReplaces">Replaces</label><input id="sReplaces" placeholder="e.g. Adobe Illustrator"></div>
+            <div class="field"><label for="sDesc">One-line summary</label><input id="sDesc" placeholder="Short plain description"></div>
+            <div class="field"><label for="sPro">Pro</label><input id="sPro" placeholder="Best strength"></div>
+            <div class="field"><label for="sCon">Con</label><input id="sCon" placeholder="Main catch or limit"></div>
+          </div>
+          <pre><code id="jsonOut"></code></pre>
+          <button type="submit" class="btn primary">Copy JSON for GitHub</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <span>Orbit · 100% local static page · Legal free, library-funded, open-source &amp; free-tier links only.</span>
+      <button type="button" id="resetBtn">Reset saved data</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* DATA — Edit these arrays to add or re-rank entries on GitHub */
+      const CATEGORIES = [
+        { id: "Movies & TV", note: "Free ad-supported catalogs, live FAST channels & library streaming" },
+        { id: "Music & Books", note: "Library audiobooks, ebooks, live radio & indie streams" },
+        { id: "Creative", note: "Video, photo, painting, 3D & audio software" },
+        { id: "Productivity", note: "Office suites & offline-first notes" },
+        { id: "Privacy", note: "Password vaults, browsers, email & peer-to-peer sync" },
+        { id: "Learning", note: "Free courses, university lectures & coding tracks" },
+        { id: "Gaming", note: "Weekly free giveaways & indie catalogs" }
+      ];
+
+      const ITEMS = [
+        // Movies & TV
+        { id: "tubi", cat: "Movies & TV", rank: 1, name: "Tubi", url: "https://tubitv.com", type: "Free · Ads", extra: ["No Account"], desc: "Large rotating library of free movies and TV shows.", replaces: "Paid movie/TV subscriptions", pros: "Huge catalog; works without signing up", cons: "Ad breaks; few brand-new studio releases", platforms: "Web, TV, iOS, Android" },
+        { id: "pluto", cat: "Movies & TV", rank: 2, name: "Pluto TV", url: "https://pluto.tv", type: "Free · Ads", extra: ["Live TV"], desc: "Cable-style live channels plus an on-demand section.", replaces: "Live TV / cable bundles", pros: "Easy channel surfing; no login needed", cons: "Ad breaks; rotating schedule", platforms: "Web, TV, iOS, Android" },
+        { id: "kanopy", cat: "Movies & TV", rank: 3, name: "Kanopy", url: "https://www.kanopy.com", type: "Library Card", extra: ["No Ads"], desc: "Curated movies, docs, indie films & kids shows via public libraries.", replaces: "Netflix / specialty film subs", pros: "Zero ads; strong film & documentary selection", cons: "Requires participating library or college card", platforms: "Web, TV, iOS, Android" },
+        { id: "plex", cat: "Movies & TV", rank: 4, name: "Plex Free", url: "https://watch.plex.tv", type: "Free · Ads", extra: ["Live TV"], desc: "Free on-demand movies plus hundreds of live FAST channels.", replaces: "Basic cable & movie rentals", pros: "Polished interface; cross-platform watchlist", cons: "Ads on free tier; mixed movie catalog", platforms: "Web, TV, iOS, Android" },
+        { id: "roku", cat: "Movies & TV", rank: 5, name: "The Roku Channel", url: "https://therokuchannel.roku.com", type: "Free · Ads", extra: ["Live TV"], desc: "Free shows, news channels, movies, and Roku originals.", replaces: "Cable news & entertainment bundles", pros: "Works in browser even without a Roku device", cons: "Ad-supported; US-focused catalog", platforms: "Web, Roku, Fire TV, Mobile" },
+        { id: "hoopla", cat: "Movies & TV", rank: 6, name: "Hoopla", url: "https://www.hoopladigital.com", type: "Library Card", extra: ["No Ads"], desc: "Movies, TV, ebooks, audiobooks, and comics with no waitlists.", replaces: "Rentals & ebook/audio subs", pros: "Instant borrows; zero ads", cons: "Monthly borrow cap varies by library", platforms: "Web, TV, iOS, Android" },
+        { id: "pbs", cat: "Movies & TV", rank: 7, name: "PBS", url: "https://www.pbs.org", type: "100% Free", extra: ["Docs"], desc: "Documentaries, science, history, dramas, and news programs.", replaces: "Documentary streaming subs", pros: "High-quality original docs & journalism", cons: "Some full back-catalogs need Passport", platforms: "Web, TV, iOS, Android" },
+        { id: "archive", cat: "Movies & TV", rank: 8, name: "Internet Archive", url: "https://archive.org", type: "100% Free", extra: ["No Account"], desc: "Public-domain films, classic TV, audio, books & software history.", replaces: "Classic film archives", pros: "Massive non-profit preservation library", cons: "Older interface; mostly classics/public domain", platforms: "Web" },
+
+        // Music & Books
+        { id: "libby", cat: "Music & Books", rank: 1, name: "Libby", url: "https://libbyapp.com", type: "Library Card", extra: ["No Ads"], desc: "Borrow audiobooks, ebooks, and magazines with a library card.", replaces: "Audible / Kindle Unlimited", pros: "Completely free & ad-free; clean reader app", cons: "Popular titles can have wait queues", platforms: "Web, iOS, Android, Kindle" },
+        { id: "gutenberg", cat: "Music & Books", rank: 2, name: "Project Gutenberg", url: "https://www.gutenberg.org", type: "100% Free", extra: ["No Account"], desc: "Over 70,000 free public-domain ebooks in EPUB & Kindle formats.", replaces: "Paid classic ebook bundles", pros: "DRM-free downloads you keep forever", cons: "Only public-domain / older works", platforms: "Web, E-readers" },
+        { id: "openlib", cat: "Music & Books", rank: 3, name: "Open Library", url: "https://openlibrary.org", type: "100% Free", extra: ["Borrowing"], desc: "Digital lending library with millions of cataloged books.", replaces: "Paid ebook subscriptions", pros: "Broad selection of modern & older books", cons: "Lending requires free account & waitlists", platforms: "Web" },
+        { id: "radiogarden", cat: "Music & Books", rank: 4, name: "Radio Garden", url: "https://radio.garden", type: "100% Free", extra: ["No Account"], desc: "Explore live radio stations worldwide on an interactive globe.", replaces: "Background music subscriptions", pros: "Instant live listening; fun discovery", cons: "Cannot pick individual songs on demand", platforms: "Web, iOS, Android" },
+        { id: "bandcamp", cat: "Music & Books", rank: 5, name: "Bandcamp", url: "https://bandcamp.com", type: "Free Tier", extra: ["Indie"], desc: "Discover independent artists and stream releases before buying.", replaces: "Mainstream streaming discovery", pros: "Direct artist support; great indie genres", cons: "Some tracks limit free replays", platforms: "Web, iOS, Android" },
+
+        // Creative
+        { id: "resolve", cat: "Creative", rank: 1, name: "DaVinci Resolve", url: "https://www.blackmagicdesign.com/products/davinciresolve", type: "Free Tier", extra: ["Pro Grade"], desc: "Full video editor, color grader, VFX, and audio studio.", replaces: "Adobe Premiere / Final Cut", pros: "Hollywood-grade tools free; no watermark", cons: "Needs decent GPU & 16GB+ RAM for 4K", platforms: "Windows, macOS, Linux" },
+        { id: "photopea", cat: "Creative", rank: 2, name: "Photopea", url: "https://www.photopea.com", type: "Free · Ads", extra: ["Web"], desc: "Photoshop-style image editor that runs right in your browser.", replaces: "Adobe Photoshop", pros: "No install; opens PSD/AI/PDF natively", cons: "Sidebar ads; relies on browser memory", platforms: "Web" },
+        { id: "krita", cat: "Creative", rank: 3, name: "Krita", url: "https://krita.org", type: "Open Source", extra: ["No Ads"], desc: "Dedicated digital painting, illustration & 2D animation app.", replaces: "Procreate / Clip Studio", pros: "Excellent brush engine; zero cost", cons: "Less focused on photo retouching", platforms: "Windows, macOS, Linux, Android" },
+        { id: "blender", cat: "Creative", rank: 4, name: "Blender", url: "https://www.blender.org", type: "Open Source", extra: ["No Ads"], desc: "3D modeling, sculpting, VFX, rigging & animation suite.", replaces: "Maya / Cinema 4D", pros: "Industry-class & actively updated", cons: "Steep learning curve for beginners", platforms: "Windows, macOS, Linux" },
+        { id: "gimp", cat: "Creative", rank: 5, name: "GIMP", url: "https://www.gimp.org", type: "Open Source", extra: ["Offline"], desc: "Full-featured offline raster photo & graphics editor.", replaces: "Adobe Photoshop", pros: "Lightweight, offline, scriptable", cons: "UI feels older than paid rivals", platforms: "Windows, macOS, Linux" },
+        { id: "obs", cat: "Creative", rank: 6, name: "OBS Studio", url: "https://obsproject.com", type: "Open Source", extra: ["No Watermark"], desc: "Screen recording and livestreaming standard.", replaces: "Paid screen recorders", pros: "Zero watermarks; unlimited plugins", cons: "First-time setup has lots of toggles", platforms: "Windows, macOS, Linux" },
+        { id: "audacity", cat: "Creative", rank: 7, name: "Audacity", url: "https://www.audacityteam.org", type: "Open Source", extra: ["Offline"], desc: "Fast audio recording, trimming & podcast editor.", replaces: "Adobe Audition", pros: "Simple, lightweight & plugin-friendly", cons: "Basic UI compared to full DAWs", platforms: "Windows, macOS, Linux" },
+
+        // Productivity
+        { id: "libreoffice", cat: "Productivity", rank: 1, name: "LibreOffice", url: "https://www.libreoffice.org", type: "Open Source", extra: ["Offline"], desc: "Full office suite: docs, spreadsheets, slides & PDFs.", replaces: "Microsoft 365", pros: "100% offline; no account or cloud fees", cons: "Complex Excel macros may shift slightly", platforms: "Windows, macOS, Linux" },
+        { id: "obsidian", cat: "Productivity", rank: 2, name: "Obsidian", url: "https://obsidian.md", type: "Free Tier", extra: ["Local Files"], desc: "Fast Markdown notes & personal wiki stored on your device.", replaces: "Paid note & wiki apps", pros: "Plain files you own; huge plugin library", cons: "Official multi-device sync is paid (use Syncthing free)", platforms: "Windows, macOS, Linux, Mobile" },
+        { id: "onlyoffice", cat: "Productivity", rank: 3, name: "OnlyOffice", url: "https://www.onlyoffice.com", type: "Open Source", extra: ["DOCX Fidelity"], desc: "Office suite built closely around Word/Excel/PowerPoint formats.", replaces: "Microsoft 365", pros: "Very accurate DOCX/XLSX formatting", cons: "Heavier than plain text editors", platforms: "Windows, macOS, Linux" },
+        { id: "logseq", cat: "Productivity", rank: 4, name: "Logseq", url: "https://logseq.com", type: "Open Source", extra: ["Local Files"], desc: "Privacy-first outliner, journaling & flashcard app.", replaces: "Roam / paid outliners", pros: "Open source & local-first Markdown/Org", cons: "Block-outliner style isn't for everyone", platforms: "Windows, macOS, Linux, Mobile" },
+
+        // Privacy
+        { id: "bitwarden", cat: "Privacy", rank: 1, name: "Bitwarden", url: "https://bitwarden.com", type: "Open Source", extra: ["No Ads"], desc: "Encrypted password manager with unlimited free devices.", replaces: "1Password / Dashlane", pros: "Audited open source; cross-device sync free", cons: "A few extras (TOTP generator) need $10/yr", platforms: "Web, Desktop, iOS, Android" },
+        { id: "firefox", cat: "Privacy", rank: 2, name: "Firefox", url: "https://www.mozilla.org/en-US/firefox/", type: "Open Source", extra: ["No Ads"], desc: "Independent browser with built-in tracker blocking.", replaces: "Big-tech browsers", pros: "Full extension support; not Chromium-locked", cons: "A few sites occasionally test Chrome-only", platforms: "Windows, macOS, Linux, Mobile" },
+        { id: "proton", cat: "Privacy", rank: 3, name: "Proton", url: "https://proton.me", type: "Free Tier", extra: ["Encrypted"], desc: "End-to-end encrypted email, calendar, VPN starter & drive.", replaces: "Paid private email suites", pros: "Strong privacy track record", cons: "Free tier storage limits are modest", platforms: "Web, Desktop, iOS, Android" },
+        { id: "syncthing", cat: "Privacy", rank: 4, name: "Syncthing", url: "https://syncthing.net", type: "Open Source", extra: ["No Cloud"], desc: "Sync folders directly between your PCs & phone privately.", replaces: "Dropbox / Google Drive sync", pros: "Zero storage caps; no third-party server", cons: "Both devices must be online to sync", platforms: "Windows, macOS, Linux, Android" },
+
+        // Learning
+        { id: "khan", cat: "Learning", rank: 1, name: "Khan Academy", url: "https://www.khanacademy.org", type: "100% Free", extra: ["No Ads"], desc: "Guided lessons & practice in math, science, history & more.", replaces: "Paid tutoring platforms", pros: "Non-profit; ad-free structured paths", cons: "Mostly foundational & high-school/early college", platforms: "Web, iOS, Android" },
+        { id: "mitocw", cat: "Learning", rank: 2, name: "MIT OpenCourseWare", url: "https://ocw.mit.edu", type: "100% Free", extra: ["No Account"], desc: "Actual MIT lectures, notes, assignments & exams online.", replaces: "Paid MOOC platforms", pros: "Real university rigor with zero login", cons: "No graded feedback or certificates", platforms: "Web" },
+        { id: "fcc", cat: "Learning", rank: 3, name: "freeCodeCamp", url: "https://www.freecodecamp.org", type: "100% Free", extra: ["No Ads"], desc: "Hands-on coding projects covering web dev, Python & SQL.", replaces: "Paid coding bootcamps", pros: "Interactive exercises & free certs", cons: "Self-paced—requires staying consistent", platforms: "Web" },
+
+        // Gaming
+        { id: "epic", cat: "Gaming", rank: 1, name: "Epic Free Games", url: "https://store.epicgames.com/en-US/free-games", type: "100% Free", extra: ["Weekly"], desc: "Legal weekly PC game giveaways you keep in your library.", replaces: "Monthly game bundles", pros: "Occasional big-name AAA titles free", cons: "Must claim before the weekly reset", platforms: "Windows, macOS" },
+        { id: "itch", cat: "Gaming", rank: 2, name: "itch.io Free", url: "https://itch.io/games/free", type: "Free Tier", extra: ["Indie"], desc: "Thousands of free indie, jam & playable browser games.", replaces: "Casual paid game subs", pros: "Creative variety; many run in-browser", cons: "Quality varies widely—sort by popular", platforms: "Web, Windows, macOS, Linux" },
+        { id: "steamf2p", cat: "Gaming", rank: 3, name: "Steam Free to Play", url: "https://store.steampowered.com/genre/Free%20to%20Play/", type: "Free Tier", extra: ["Huge Library"], desc: "Top-rated free-to-play PC games with reviews & tags.", replaces: "Paid multiplayer catalogs", pros: "Transparent user reviews & active communities", cons: "Watch out for cosmetic/microtransaction loops", platforms: "Windows, macOS, Linux" }
+      ];
+
+      const GRAVEYARD = [
+        { name: "Amazon Freevee", status: "Merged / Sunset", date: "Standalone app retired", what: "Amazon shut down the standalone Freevee app and phased out the branding, folding free ad-supported titles into Prime Video's \"Watch for Free\" section.", alt: "Tubi, Pluto TV, or Prime Video's free section" },
+        { name: "Crackle", status: "Shut Down", date: "Discontinued", what: "Early free ad-supported streaming service whose apps and web platform went offline following its parent company's bankruptcy.", alt: "Tubi, Plex Free, The Roku Channel" },
+        { name: "Pocket (Read It Later)", status: "Shut Down", date: "Retired", what: "Popular article-saving and read-it-later app shut down; separate podcast app Pocket Casts remains active.", alt: "Local Markdown / Obsidian or browser bookmarks" },
+        { name: "Google Podcasts", status: "Shut Down", date: "2024", what: "Standalone free podcast app discontinued and folded into YouTube Music.", alt: "AntennaPod, Pocket Casts, or YouTube Music" },
+        { name: "Google Play Music", status: "Shut Down", date: "2020", what: "Retired completely and replaced by YouTube Music.", alt: "Bandcamp, Radio Garden, or local MP3/FLAC players" }
+      ];
+
+      const DEFAULT_CALC = [
+        { id: "s1", name: "Streaming Service A", alt: "Tubi / Pluto TV / Kanopy", price: 16, active: true, swapped: false, stream: true },
+        { id: "s2", name: "Streaming Service B", alt: "Plex Free / Roku / Rotation", price: 15, active: true, swapped: false, stream: true },
+        { id: "s3", name: "Music / Audiobooks", alt: "Libby / Radio Garden / Bandcamp", price: 12, active: true, swapped: false, stream: false },
+        { id: "s4", name: "Creative Suite", alt: "DaVinci Resolve / Photopea / Krita", price: 23, active: true, swapped: true, stream: false },
+        { id: "s5", name: "Office Suite", alt: "LibreOffice / OnlyOffice", price: 10, active: false, swapped: false, stream: false },
+        { id: "s6", name: "Password + Sync", alt: "Bitwarden + Syncthing", price: 8, active: false, swapped: false, stream: false }
+      ];
+
+      /* HELPERS */
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+      const readStore = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+      const writeStore = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      let toastTimer;
+      const toast = (m) => { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2100); };
+      const copy = async (text, msg) => {
+        try { await navigator.clipboard.writeText(text); toast(msg); }
+        catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); toast(msg); }
+      };
+
+      /* STATE */
+      let activeCat = "All";
+      let query = "";
+      let typeVal = "all";
+      let saved = new Set(readStore("orbit.saved", []));
+      let calc = readStore("orbit.calc", { items: DEFAULT_CALC.map((x) => ({ ...x })), rotate: false });
+
+      /* BRAND ICON (auto-shows orbit.png if present in same folder) */
+      const img = $("#brandImg"), mark = $("#brandMark");
+      const showCustomIcon = () => { if (img.naturalWidth > 0) mark.classList.add("has-icon"); };
+      img.addEventListener("load", showCustomIcon);
+      if (img.complete) showCustomIcon();
+
+      /* THEME */
+      const setTheme = (t) => {
+        document.documentElement.setAttribute("data-theme", t);
+        $("#themeBtn").textContent = t === "dark" ? "Light" : "Dark";
+        writeStore("orbit.theme", t);
+      };
+      setTheme(readStore("orbit.theme", "dark"));
+      $("#themeBtn").addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+      /* TABS */
+      const switchView = (name) => {
+        $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+        $$(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
+      };
+      $$(".tab").forEach((t) => t.addEventListener("click", () => switchView(t.dataset.view)));
+      $("#brandLink").addEventListener("click", (e) => { e.preventDefault(); switchView("directory"); });
+
+      /* DIRECTORY */
+      const renderPills = () => {
+        const cats = ["All", "Saved", ...CATEGORIES.map((c) => c.id)];
+        $("#catPills").innerHTML = cats.map((c) => {
+          const count = c === "All" ? ITEMS.length : c === "Saved" ? saved.size : ITEMS.filter((i) => i.cat === c).length;
+          return `<button type="button" class="pill${activeCat === c ? " active" : ""}" data-cat="${esc(c)}">${esc(c)} (${count})</button>`;
+        }).join("");
+        $$("#catPills .pill").forEach((b) => b.addEventListener("click", () => { activeCat = b.dataset.cat; renderPills(); renderDir(); }));
+      };
+
+      const renderDir = () => {
+        const q = query.trim().toLowerCase();
+        const filtered = ITEMS.filter((i) => {
+          if (activeCat === "Saved" && !saved.has(i.id)) return false;
+          if (activeCat !== "All" && activeCat !== "Saved" && i.cat !== activeCat) return false;
+          if (typeVal !== "all" && i.type !== typeVal) return false;
+          if (!q) return true;
+          return `${i.name} ${i.cat} ${i.type} ${i.desc} ${i.replaces} ${i.pros} ${i.cons}`.toLowerCase().includes(q);
+        });
+
+        if (!filtered.length) {
+          $("#directoryRoot").innerHTML = `<div class="empty">${activeCat === "Saved" ? "No saved items yet — click ★ Save on any entry." : "No matching entries. Try clearing your search or filters."}</div>`;
+          return;
+        }
+
+        const groups = CATEGORIES.map((c) => ({ ...c, rows: filtered.filter((i) => i.cat === c.id).sort((a, b) => a.rank - b.rank) })).filter((g) => g.rows.length);
+        $("#directoryRoot").innerHTML = groups.map((g) => `
+          <div class="group">
+            <div class="group-head"><h2>${esc(g.id)}</h2><span>${esc(g.note)}</span></div>
+            <div class="list">
+              ${g.rows.map((i) => {
+                const isSaved = saved.has(i.id);
+                const badgeCls = i.type === "100% Free" || i.type === "Open Source" ? "free" : i.type === "Free · Ads" || i.type === "Library Card" ? "warn" : "";
+                return `
+                  <article class="entry">
+                    <div class="entry-top">
+                      <div class="rank${i.rank <= 2 ? " top" : ""}">#${i.rank}</div>
+                      <div>
+                        <div class="title-row">
+                          <a class="site-link" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.name)}<span class="arrow">↗</span></a>
+                          <span class="tag ${badgeCls}">${esc(i.type)}</span>
+                          ${i.extra.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
+                        </div>
+                        <p class="summary">${esc(i.desc)}</p>
+                        <div class="replaces">Replaces: <strong>${esc(i.replaces)}</strong></div>
+                      </div>
+                      <button type="button" class="star-btn${isSaved ? " saved" : ""}" data-save="${esc(i.id)}" aria-label="Save ${esc(i.name)}">${isSaved ? "★ Saved" : "☆ Save"}</button>
+                    </div>
+                    <div class="pros-cons">
+                      <div class="pc-col"><strong class="pro">+ Pros</strong><span>${esc(i.pros)}</span></div>
+                      <div class="pc-col"><strong class="con">− Cons</strong><span>${esc(i.cons)}</span></div>
+                    </div>
+                    <div class="entry-foot"><span>Platforms: ${esc(i.platforms)}</span></div>
+                  </article>`;
+              }).join("")}
+            </div>
+          </div>`).join("");
+
+        $$("[data-save]").forEach((b) => b.addEventListener("click", () => {
+          const id = b.dataset.save;
+          if (saved.has(id)) { saved.delete(id); toast("Removed from Saved"); } else { saved.add(id); toast("Saved locally"); }
+          writeStore("orbit.saved", Array.from(saved));
+          renderPills();
+          renderDir();
+        }));
+      };
+
+      $("#search").addEventListener("input", (e) => { query = e.target.value; switchView("directory"); renderDir(); });
+      $("#typeFilter").addEventListener("change", (e) => { typeVal = e.target.value; renderDir(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) { e.preventDefault(); $("#search").focus(); }
+      });
+
+      /* BILL CALC */
+      const calcTotals = () => {
+        let now = 0, after = 0; const streams = [];
+        for (const it of calc.items) {
+          if (!it.active) continue;
+          const p = Math.max(0, Number(it.price) || 0);
+          now += p;
+          if (!it.swapped) it.stream ? streams.push(p) : (after += p);
+        }
+        after += (calc.rotate && streams.length > 1) ? streams.reduce((a, b) => a + b, 0) / streams.length : streams.reduce((a, b) => a + b, 0);
+        return { now: now * 12, after: after * 12, save: Math.max(0, (now - after) * 12) };
+      };
+
+      const renderCalc = () => {
+        $("#calcRows").innerHTML = calc.items.map((it, idx) => `
+          <div class="calc-row">
+            <input type="checkbox" data-act="${idx}" ${it.active ? "checked" : ""} aria-label="Include ${esc(it.name)}">
+            <div><strong>${esc(it.name)}</strong><small>→ ${esc(it.alt)}</small></div>
+            <label style="display:flex;align-items:center;gap:3px;font-family:var(--mono);font-size:0.8rem;">$<input type="number" class="calc-price" min="0" value="${it.price}" data-pr="${idx}"></label>
+            <button type="button" class="swap-toggle${it.swapped ? " on" : ""}" data-sw="${idx}">${it.swapped ? "Free / Alt" : "Keep Paid"}</button>
+          </div>`).join("");
+        const t = calcTotals();
+        $("#sumNow").textContent = `$${Math.round(t.now)}`;
+        $("#sumAfter").textContent = `$${Math.round(t.after)}`;
+        $("#sumSave").textContent = `$${Math.round(t.save)}`;
+        $("#rotateToggle").checked = Boolean(calc.rotate);
+
+        $$("[data-act]").forEach((el) => el.addEventListener("change", (e) => { calc.items[e.target.dataset.act].active = e.target.checked; writeStore("orbit.calc", calc); renderCalc(); }));
+        $$("[data-pr]").forEach((el) => el.addEventListener("input", (e) => {
+          calc.items[e.target.dataset.pr].price = Math.max(0, Number(e.target.value) || 0);
+          writeStore("orbit.calc", calc);
+          const tot = calcTotals();
+          $("#sumNow").textContent = `$${Math.round(tot.now)}`;
+          $("#sumAfter").textContent = `$${Math.round(tot.after)}`;
+          $("#sumSave").textContent = `$${Math.round(tot.save)}`;
+        }));
+        $$("[data-sw]").forEach((el) => el.addEventListener("click", (e) => {
+          const i = e.currentTarget.dataset.sw;
+          calc.items[i].swapped = !calc.items[i].swapped;
+          calc.items[i].active = true;
+          writeStore("orbit.calc", calc);
+          renderCalc();
+        }));
+      };
+      $("#rotateToggle").addEventListener("change", (e) => { calc.rotate = e.target.checked; writeStore("orbit.calc", calc); renderCalc(); });
+      $("#swapAllBtn").addEventListener("click", () => {
+        const allOn = calc.items.filter((x) => x.active).every((x) => x.swapped);
+        calc.items.forEach((x) => { if (x.active) x.swapped = !allOn; });
+        writeStore("orbit.calc", calc);
+        renderCalc();
+      });
+      $("#copyCalcBtn").addEventListener("click", () => {
+        const t = calcTotals();
+        copy(`Orbit Bill Estimate\nCurrent: $${Math.round(t.now)}/yr\nAfter swaps: $${Math.round(t.after)}/yr\nSavings: $${Math.round(t.save)}/yr`, "Savings copied");
+      });
+
+      /* GRAVEYARD */
+      $("#graveCount").textContent = String(GRAVEYARD.length);
+      $("#graveyardRoot").innerHTML = GRAVEYARD.map((g) => `
+        <article class="entry">
+          <div class="title-row">
+            <strong>${esc(g.name)}</strong>
+            <span class="tag dead">${esc(g.status)}</span>
+            <span class="tag">${esc(g.date)}</span>
+          </div>
+          <p class="summary">${esc(g.what)}</p>
+          <div class="replaces">Use instead: <strong>${esc(g.alt)}</strong></div>
+        </article>`).join("");
+
+      /* SUBMIT JSON */
+      const makeJson = () => JSON.stringify({
+        cat: $("#sCat").value,
+        name: $("#sName").value.trim() || "Service Name",
+        url: $("#sUrl").value.trim() || "https://example.org",
+        type: $("#sType").value,
+        desc: $("#sDesc").value.trim() || "Short description",
+        replaces: $("#sReplaces").value.trim() || "Paid equivalent",
+        pros: $("#sPro").value.trim() || "Main strength",
+        cons: $("#sCon").value.trim() || "Main limitation"
+      }, null, 2);
+      const syncJson = () => { $("#jsonOut").textContent = makeJson(); };
+      $$("#submitForm input, #submitForm select").forEach((el) => el.addEventListener("input", syncJson));
+      $("#submitForm").addEventListener("submit", (e) => { e.preventDefault(); copy(makeJson(), "JSON copied for GitHub"); });
+
+      /* RESET */
+      $("#resetBtn").addEventListener("click", () => {
+        ["orbit.saved", "orbit.calc", "orbit.theme"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
+        saved = new Set();
+        calc = { items: DEFAULT_CALC.map((x) => ({ ...x })), rotate: false };
+        setTheme("dark");
+        renderPills(); renderDir(); renderCalc();
+        toast("Saved data reset");
+      });
+
+      /* INIT */
+      renderPills(); renderDir(); renderCalc(); syncJson();
+    })();
+  </script>
+</body>
+</html>
